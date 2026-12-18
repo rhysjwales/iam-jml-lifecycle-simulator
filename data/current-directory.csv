@@ -1,0 +1,14 @@
+EmployeeId,Username,DisplayName,Department,JobTitle,AccountEnabled,Roles
+TVS001,owen.davies,Owen Davies,FIN,Finance Analyst,True,All-Staff;Finance-Read;Finance-Reports
+TVS002,nia.evans,Nia Evans,HR,HR Advisor,True,All-Staff;HR-Records
+TVS003,gareth.price,Gareth Price,IT,Service Desk Analyst,True,All-Staff;ServiceDesk-Tickets
+TVS004,megan.roberts,Megan Roberts,PAY,Payroll Officer,True,All-Staff;Payroll-Edit
+TVS005,dylan.hughes,Dylan Hughes,SALES,Sales Executive,True,All-Staff;CRM-Sales
+TVS007,sam.patel,Sam Patel,IT,Systems Administrator,True,All-Staff;ServiceDesk-Tickets;Server-Admin;Identity-Admin
+TVS008,hannah.clarke,Hannah Clarke,FIN,Accounts Payable Clerk,True,All-Staff;Finance-Read;Finance-Payments
+TVS009,carys.lewis,Carys Lewis,PROC,Procurement Officer,True,All-Staff;Procurement-Orders
+TVS010,rhian.thomas,Rhian Thomas,FIN,Finance Manager,True,All-Staff;Finance-Read;Finance-Approve
+TVS011,iolo.griffiths,Iolo Griffiths,IT,IT Manager,True,All-Staff;ServiceDesk-Tickets;Server-Admin
+TVS012,bethan.jones,Bethan Jones,SALES,Sales Manager,True,All-Staff;CRM-Sales
+TVS013,gwyn.edwards,Gwyn Edwards,OPS,Operations Assistant,True,All-Staff;Operations-Scheduling
+TVS014,lowri.probert,Lowri Probert,SALES,Sales Executive,False,All-Staff;CRM-Sales

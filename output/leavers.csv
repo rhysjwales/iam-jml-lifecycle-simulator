@@ -1,0 +1,3 @@
+"EmployeeId","Username","DisplayName","LeaverType","EndDate","CurrentRoles","Action"
+"TVS008","hannah.clarke","Hannah Clarke","Terminated","2026-12-11","All-Staff;Finance-Read;Finance-Payments","Disable account and remove all roles"
+"TVS013","gwyn.edwards","Gwyn Edwards","Orphaned (missing from HR)","","All-Staff;Operations-Scheduling","Disable account pending HR confirmation"

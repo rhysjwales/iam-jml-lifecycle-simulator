@@ -1,0 +1,7 @@
+# PowerShell
+*.ps1xml.bak
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

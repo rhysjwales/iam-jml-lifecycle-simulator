@@ -1,0 +1,3 @@
+"EmployeeId","Username","DisplayName","Email","Department","JobTitle","StartDate","RolesToGrant"
+"TVS006","ffion.morgan","Ffion Morgan","ffion.morgan@taffvalley.example","SALES","Sales Executive","2026-12-01","All-Staff;CRM-Sales"
+"TVS015","elin.williams","Elin Williams","elin.williams@taffvalley.example","HR","HR Administrator","2026-12-14","All-Staff;HR-Records"

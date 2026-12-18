@@ -1,0 +1,14 @@
+EmployeeId,FirstName,LastName,Email,Department,JobTitle,ManagerId,StartDate,EndDate,Status
+TVS001,Owen,Davies,owen.davies@taffvalley.example,FIN,Finance Analyst,TVS010,2021-03-15,,Active
+TVS002,Nia,Evans,nia.evans@taffvalley.example,HR,HR Advisor,TVS010,2020-09-01,,Active
+TVS003,Gareth,Price,gareth.price@taffvalley.example,IT,Service Desk Analyst,TVS011,2022-01-10,,Active
+TVS004,Megan,Roberts,megan.roberts@taffvalley.example,PAY,Payroll Officer,TVS002,2023-06-05,,Active
+TVS005,Dylan,Hughes,dylan.hughes@taffvalley.example,OPS,Operations Coordinator,TVS010,2022-11-21,,Active
+TVS006,Ffion,Morgan,ffion.morgan@taffvalley.example,SALES,Sales Executive,TVS012,2026-12-01,,Active
+TVS007,Sam,Patel,sam.patel@taffvalley.example,IT,Systems Administrator,TVS011,2019-02-18,,Active
+TVS008,Hannah,Clarke,hannah.clarke@taffvalley.example,FIN,Accounts Payable Clerk,TVS001,2019-07-22,2026-12-11,Terminated
+TVS009,Carys,Lewis,carys.lewis@taffvalley.example,PROC,Procurement Officer,TVS001,2023-08-07,,Active
+TVS010,Rhian,Thomas,rhian.thomas@taffvalley.example,FIN,Finance Manager,,2015-01-12,,Active
+TVS011,Iolo,Griffiths,iolo.griffiths@taffvalley.example,IT,IT Manager,,2016-05-03,,Active
+TVS012,Bethan,Jones,bethan.jones@taffvalley.example,SALES,Sales Manager,,2017-10-16,,Active
+TVS015,Elin,Williams,elin.williams@taffvalley.example,HR,HR Administrator,TVS002,2026-12-14,,Active

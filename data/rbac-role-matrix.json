@@ -1,0 +1,19 @@
+{
+  "BaselineRoles": ["All-Staff"],
+  "DepartmentRoles": {
+    "FIN": ["Finance-Read"],
+    "HR": ["HR-Records"],
+    "IT": ["ServiceDesk-Tickets"],
+    "OPS": ["Operations-Scheduling"],
+    "PAY": ["Payroll-Edit"],
+    "PROC": ["Procurement-Orders"],
+    "SALES": ["CRM-Sales"]
+  },
+  "JobTitleRoles": {
+    "Finance Analyst": ["Finance-Reports"],
+    "Finance Manager": ["Finance-Approve"],
+    "Accounts Payable Clerk": ["Finance-Payments"],
+    "Systems Administrator": ["Server-Admin", "Identity-Admin"],
+    "IT Manager": ["Server-Admin"]
+  }
+}
