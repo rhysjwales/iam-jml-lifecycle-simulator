@@ -16,8 +16,12 @@
     Expected roles come from the RBAC role matrix: baseline roles for everyone,
     plus department roles, plus any job title roles.
 
-    Writes joiners.csv, movers.csv, leavers.csv and jml-audit-summary.md.
-    Nothing in the directory is changed; this is a report only.
+    Writes joiners.csv, movers.csv, leavers.csv, jml-audit-summary.md and a
+    structured jml-audit-log.json. Nothing in the directory is changed; this is
+    a report only.
+
+    Use -WhatIf for a dry run: the sync is calculated and summarised on screen,
+    the files that would be written are listed, and nothing is written.
 
 .PARAMETER HrSnapshot
     HR snapshot CSV. Default is ./data/hr-snapshot.csv.
@@ -36,8 +40,11 @@
 
 .EXAMPLE
     pwsh ./Invoke-JmlSync.ps1
+
+.EXAMPLE
+    pwsh ./Invoke-JmlSync.ps1 -WhatIf
 #>
-[CmdletBinding()]
+[CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [string]$HrSnapshot = (Join-Path $PSScriptRoot 'data/hr-snapshot.csv'),
     [string]$DirectoryExport = (Join-Path $PSScriptRoot 'data/current-directory.csv'),
@@ -156,6 +163,26 @@ foreach ($account in $directory) {
     }
 }
 
+$terminated = @($leavers | Where-Object LeaverType -eq 'Terminated')
+$orphaned = @($leavers | Where-Object LeaverType -ne 'Terminated')
+$outputFiles = 'joiners.csv', 'movers.csv', 'leavers.csv', 'jml-audit-summary.md', 'jml-audit-log.json'
+
+# Dry run: report what would be written and stop without touching the disk.
+if (-not $PSCmdlet.ShouldProcess($OutputDirectory, "Write $($outputFiles -join ', ')")) {
+    Write-Host ''
+    Write-Host "JML dry run as of $AsOfDate (WhatIf, no files written)"
+    Write-Host ('-' * 50)
+    Write-Host ("  Joiners                  {0,3}" -f $joiners.Count)
+    Write-Host ("  Movers                   {0,3}" -f $movers.Count)
+    Write-Host ("  Leavers (terminated)     {0,3}" -f $terminated.Count)
+    Write-Host ("  Orphaned active accounts {0,3}" -f $orphaned.Count)
+    Write-Host ''
+    Write-Host 'Would write:'
+    foreach ($file in $outputFiles) { Write-Host "  $(Join-Path $OutputDirectory $file)" }
+    Write-Host ''
+    return
+}
+
 # Write the CSV outputs, keeping a header row even when a list is empty.
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 
@@ -170,8 +197,6 @@ Export-Result $movers (Join-Path $OutputDirectory 'movers.csv') 'EmployeeId,User
 Export-Result $leavers (Join-Path $OutputDirectory 'leavers.csv') 'EmployeeId,Username,DisplayName,LeaverType,EndDate,CurrentRoles,Action'
 
 # Build the Markdown audit summary.
-$terminated = @($leavers | Where-Object LeaverType -eq 'Terminated')
-$orphaned = @($leavers | Where-Object LeaverType -ne 'Terminated')
 $unchanged = $hr.Count - $joiners.Count - $movers.Count - @($hr | Where-Object Status -eq 'Terminated').Count
 
 $md = [System.Collections.Generic.List[string]]::new()
@@ -224,6 +249,25 @@ $md.Add('')
 $md.Add('All names and data in this report are fictional and belong to the sample company Taff Valley Services.')
 
 $md | Set-Content -LiteralPath (Join-Path $OutputDirectory 'jml-audit-summary.md') -Encoding utf8
+
+# Structured JSON audit log for downstream tools or an audit trail.
+$auditLog = [ordered]@{
+    SyncDate          = $AsOfDate
+    GeneratedAt       = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
+    HrRecords         = $hr.Count
+    DirectoryAccounts = $directory.Count
+    Counts            = [ordered]@{
+        Joiners  = $joiners.Count
+        Movers   = $movers.Count
+        Leavers  = $terminated.Count
+        Orphans  = $orphaned.Count
+    }
+    Joiners           = @($joiners)
+    Movers            = @($movers)
+    Leavers           = @($terminated)
+    Orphans           = @($orphaned)
+}
+$auditLog | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'jml-audit-log.json') -Encoding utf8
 
 # Console summary.
 Write-Host ''

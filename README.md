@@ -7,7 +7,8 @@ All company, staff and email details in the sample data are fictional. The compa
 ## Files
 
 ```
-Invoke-JmlSync.ps1           The script, with comment-based help
+Invoke-JmlSync.ps1           The script, with comment-based help and -WhatIf support
+Test-JmlSync.ps1             Lightweight tests for dry-run and normal runs
 data/
   hr-snapshot.csv            Sample HR snapshot (13 staff, including one leaver)
   current-directory.csv      Sample directory export with current roles
@@ -17,6 +18,7 @@ output/
   movers.csv                 Sample result: roles to add and revoke after a change
   leavers.csv                Sample result: terminated staff and orphaned accounts
   jml-audit-summary.md       Sample result: readable audit summary
+  jml-audit-log.json         Sample result: structured audit log with counts and changes
 .gitignore
 ```
 
@@ -53,6 +55,12 @@ Requires PowerShell 7 or later (`pwsh`).
 # Run the sample sync
 pwsh ./Invoke-JmlSync.ps1
 
+# Dry run: show the counts and the files that would be written, without writing anything
+pwsh ./Invoke-JmlSync.ps1 -WhatIf
+
+# Run the tests
+pwsh ./Test-JmlSync.ps1
+
 # Use your own files and a fixed sync date for the audit summary
 pwsh ./Invoke-JmlSync.ps1 -HrSnapshot ./hr.csv -DirectoryExport ./directory.csv -AsOfDate 2026-12-18
 
@@ -67,6 +75,18 @@ Get-Help ./Invoke-JmlSync.ps1 -Full
 | `-RoleMatrix` | `data/rbac-role-matrix.json` | RBAC role matrix |
 | `-OutputDirectory` | `output` | Folder for the output files |
 | `-AsOfDate` | today | Date shown in the audit summary (`yyyy-MM-dd`) |
+
+## Dry run with -WhatIf
+
+The script supports `-WhatIf`. In dry-run mode it still reads the inputs and calculates every joiner, mover, leaver and orphan, prints the counts and lists the five files it would write, but it does not create the output folder or any files. This is handy for checking a new HR snapshot before producing the audit pack.
+
+## JSON audit log
+
+`jml-audit-log.json` records the sync date, a timestamp, the number of HR records and directory accounts, the counts, and arrays of joiners, movers, leavers and orphans. It gives other tools, or an audit trail, a structured copy of the same results.
+
+## Tests
+
+`Test-JmlSync.ps1` needs nothing beyond PowerShell 7. It runs the sync in `-WhatIf` mode and in normal mode against a temporary folder, checks that the dry run writes nothing, and asserts the exact expected counts (2 joiners, 1 mover, 1 leaver and 1 orphan) in both the CSV outputs and the JSON audit log. It prints `PASS` or `FAIL` for each check and returns exit code 1 if anything fails.
 
 ## Sample result
 

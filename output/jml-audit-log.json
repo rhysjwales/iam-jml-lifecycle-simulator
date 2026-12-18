@@ -1,0 +1,66 @@
+{
+  "SyncDate": "2026-12-18",
+  "GeneratedAt": "2026-12-18T19:21:22+00:00",
+  "HrRecords": 13,
+  "DirectoryAccounts": 13,
+  "Counts": {
+    "Joiners": 2,
+    "Movers": 1,
+    "Leavers": 1,
+    "Orphans": 1
+  },
+  "Joiners": [
+    {
+      "EmployeeId": "TVS006",
+      "Username": "ffion.morgan",
+      "DisplayName": "Ffion Morgan",
+      "Email": "ffion.morgan@taffvalley.example",
+      "Department": "SALES",
+      "JobTitle": "Sales Executive",
+      "StartDate": "2026-12-01",
+      "RolesToGrant": "All-Staff;CRM-Sales"
+    },
+    {
+      "EmployeeId": "TVS015",
+      "Username": "elin.williams",
+      "DisplayName": "Elin Williams",
+      "Email": "elin.williams@taffvalley.example",
+      "Department": "HR",
+      "JobTitle": "HR Administrator",
+      "StartDate": "2026-12-14",
+      "RolesToGrant": "All-Staff;HR-Records"
+    }
+  ],
+  "Movers": [
+    {
+      "EmployeeId": "TVS005",
+      "Username": "dylan.hughes",
+      "DisplayName": "Dylan Hughes",
+      "Change": "Department SALES -> OPS; JobTitle 'Sales Executive' -> 'Operations Coordinator'",
+      "RolesToAdd": "Operations-Scheduling",
+      "RolesToRevoke": "CRM-Sales"
+    }
+  ],
+  "Leavers": [
+    {
+      "EmployeeId": "TVS008",
+      "Username": "hannah.clarke",
+      "DisplayName": "Hannah Clarke",
+      "LeaverType": "Terminated",
+      "EndDate": "2026-12-11",
+      "CurrentRoles": "All-Staff;Finance-Read;Finance-Payments",
+      "Action": "Disable account and remove all roles"
+    }
+  ],
+  "Orphans": [
+    {
+      "EmployeeId": "TVS013",
+      "Username": "gwyn.edwards",
+      "DisplayName": "Gwyn Edwards",
+      "LeaverType": "Orphaned (missing from HR)",
+      "EndDate": "",
+      "CurrentRoles": "All-Staff;Operations-Scheduling",
+      "Action": "Disable account pending HR confirmation"
+    }
+  ]
+}
