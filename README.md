@@ -2,7 +2,33 @@
 
 A small PowerShell 7 script that simulates a joiner, mover and leaver (JML) sync. It compares an HR snapshot with a directory export, uses a role-based access control (RBAC) matrix to work out who should have which roles, and reports the access changes that need to happen. It is a reporting tool only and never changes any account.
 
+[Read the case study](https://rhysj.wales/tools/jml-lifecycle/case-study/) | [More of my work on rhysj.wales](https://rhysj.wales)
+
+![Joiner, mover and leaver report showing sample data](docs/screenshot.png)
+
+*Sample report rendered from the Markdown file included in this repository.*
+
 All company, staff and email details in the sample data are fictional. The company is "Taff Valley Services" and every email uses the reserved `taffvalley.example` domain.
+
+## Why it matters
+
+People need the right access on their first day, and they shouldn't keep old access when they change jobs or leave. This script compares HR records with the directory to find those differences.
+
+## What this project shows
+
+PowerShell, joiner, mover and leaver processes, role-based access control, dry runs and audit logging.
+
+## Quick start
+
+Requires PowerShell 7.
+
+```powershell
+git clone https://github.com/rhysjwales/iam-jml-lifecycle-simulator.git
+cd iam-jml-lifecycle-simulator
+pwsh ./Invoke-JmlSync.ps1 -WhatIf
+```
+
+The included sample data is fictional. No real people, companies or access records are used in the samples.
 
 ## Files
 
