@@ -1,5 +1,9 @@
 # IAM JML Lifecycle Simulator
 
+
+
+> **Flagship hub:** Try the interactive cyber defence game, Identity Drill and offline Audit Workbench in [Agent Gate (interactive IAM & AI security hub)](https://rhysj.wales/tools/agent-gate/) on [rhysj.wales](https://rhysj.wales/tools/agent-gate/).
+
 A small PowerShell 7 script that simulates a joiner, mover and leaver (JML) sync. It compares an HR snapshot with a directory export, uses a role-based access control (RBAC) matrix to work out who should have which roles, and reports the access changes that need to happen. It is a reporting tool only and never changes any account.
 
 [Read the case study](https://rhysj.wales/tools/jml-lifecycle/case-study/) | [More of my work on rhysj.wales](https://rhysj.wales)
